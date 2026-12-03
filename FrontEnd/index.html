@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Estimate League of Legends match outcomes from drafts and in-game stats."
+    />
+    <title>League Match Outcome Predictor</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">LEAGUE OF LEGENDS · MATCH ML</p>
+        <h1>Match outcome predictor</h1>
+        <p class="intro">
+          Estimate win chances from a completed draft or from a 10- or 15-minute
+          match snapshot.
+        </p>
+        <div class="notice" role="note">
+          <strong>Model scope</strong>
+          <span>
+            Pre-match mode uses picks and bans only. In-game modes also use
+            stats from the selected snapshot; they are not live-game guarantees.
+          </span>
+        </div>
+      </header>
+
+      <section class="panel" aria-labelledby="input-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MATCH INPUT</p>
+            <h2 id="input-heading">Draft and match stats</h2>
+          </div>
+          <label class="your-side">
+            Prediction stage
+            <select id="prediction-stage" name="prediction-stage">
+              <option value="pre_match">Pre-match · draft only</option>
+              <option value="10">10-minute snapshot</option>
+              <option value="15">15-minute snapshot</option>
+            </select>
+          </label>
+          <label class="your-side">
+            Model algorithm
+            <select id="model-algorithm" name="model-algorithm">
+              <option value="logistic_regression">Logistic Regression</option>
+              <option value="random_forest">Random Forest</option>
+            </select>
+          </label>
+          <label class="your-side" id="snapshot-control" hidden>
+            First blood
+            <select id="first-blood-side" name="first-blood-side">
+              <option value="none">None / not yet</option>
+              <option value="blue">Blue side</option>
+              <option value="red">Red side</option>
+            </select>
+          </label>
+          <label class="your-side">
+            Your team
+            <select id="user-side" name="user-side">
+              <option value="blue">Blue side</option>
+              <option value="red">Red side</option>
+            </select>
+          </label>
+        </div>
+        <p id="stage-hint" class="input-hint">
+          Choose all five picks and all five bans for each side.
+        </p>
+
+        <form id="prediction-form">
+          <div class="team-grid" id="draft-inputs">
+            <fieldset class="team-card draft-card blue-team">
+              <legend>Blue side draft</legend>
+              <section class="draft-group">
+                <h3>Champions picked</h3>
+                <div id="blue-picks" class="champion-grid"></div>
+              </section>
+              <section class="draft-group">
+                <h3>Champions banned</h3>
+                <div id="blue-bans" class="champion-grid"></div>
+              </section>
+            </fieldset>
+
+            <fieldset class="team-card draft-card red-team">
+              <legend>Red side draft</legend>
+              <section class="draft-group">
+                <h3>Champions picked</h3>
+                <div id="red-picks" class="champion-grid"></div>
+              </section>
+              <section class="draft-group">
+                <h3>Champions banned</h3>
+                <div id="red-bans" class="champion-grid"></div>
+              </section>
+            </fieldset>
+          </div>
+
+          <div id="snapshot-inputs" class="team-grid" hidden>
+            <fieldset class="team-card blue-team">
+              <legend>Blue side snapshot totals</legend>
+              <label>
+                Kills
+                <input name="blue-kills" type="number" min="0" step="1" value="0" required disabled />
+              </label>
+              <label>
+                Deaths
+                <input name="blue-deaths" type="number" min="0" step="1" value="0" required disabled />
+              </label>
+              <label>
+                Assists
+                <input name="blue-assists" type="number" min="0" step="1" value="0" required disabled />
+              </label>
+              <label>
+                Gold
+                <input name="blue-gold" type="number" min="0" step="any" value="0" required disabled />
+              </label>
+              <label>
+                XP
+                <input name="blue-xp" type="number" min="0" step="any" value="0" required disabled />
+              </label>
+              <label>
+                Creep score
+                <input name="blue-cs" type="number" min="0" step="any" value="0" required disabled />
+              </label>
+            </fieldset>
+
+            <fieldset class="team-card red-team">
+              <legend>Red side snapshot totals</legend>
+              <label>
+                Kills
+                <input name="red-kills" type="number" min="0" step="1" value="0" required disabled />
+              </label>
+              <label>
+                Deaths
+                <input name="red-deaths" type="number" min="0" step="1" value="0" required disabled />
+              </label>
+              <label>
+                Assists
+                <input name="red-assists" type="number" min="0" step="1" value="0" required disabled />
+              </label>
+              <label>
+                Gold
+                <input name="red-gold" type="number" min="0" step="any" value="0" required disabled />
+              </label>
+              <label>
+                XP
+                <input name="red-xp" type="number" min="0" step="any" value="0" required disabled />
+              </label>
+              <label>
+                Creep score
+                <input name="red-cs" type="number" min="0" step="any" value="0" required disabled />
+              </label>
+            </fieldset>
+          </div>
+
+          <button class="submit-button" type="submit" disabled>
+            Estimate win chances
+          </button>
+        </form>
+      </section>
+
+      <section id="result" class="panel result-panel" aria-live="polite" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MODEL ESTIMATE</p>
+            <h2>Win probabilities</h2>
+          </div>
+          <p id="winner-badge" class="winner-badge"></p>
+        </div>
+        <div class="probability-row">
+          <div class="probability-label"><span>Blue side</span><strong id="blue-percent">0%</strong></div>
+          <div class="track"><div id="blue-bar" class="bar blue-bar"></div></div>
+        </div>
+        <div class="probability-row">
+          <div class="probability-label"><span>Red side</span><strong id="red-percent">0%</strong></div>
+          <div class="track"><div id="red-bar" class="bar red-bar"></div></div>
+        </div>
+        <p id="user-result" class="user-result"></p>
+        <p id="model-accuracy" class="model-accuracy"></p>
+      </section>
+
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+      <footer>
+        <span id="model-status">Loading champion data and models…</span>
+        <span>Estimates are not guaranteed outcomes.</span>
+      </footer>
+    </main>
+  </body>
+</html>
