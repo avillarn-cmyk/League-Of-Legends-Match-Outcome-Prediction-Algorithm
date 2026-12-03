@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title description">
+  <title id="title">Matches retained by prediction stage</title>
+  <desc id="description">Of 20,010 source matches from 2025 and 2026, 19,553 have complete drafts, 18,566 have complete 10-minute snapshots, and 18,567 have complete 15-minute snapshots.</desc>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="28" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#172033">Matches retained after completeness filters</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#465166">
+    <text x="220" y="52" text-anchor="middle">0</text>
+    <text x="329.8" y="52" text-anchor="middle">5,000</text>
+    <text x="439.5" y="52" text-anchor="middle">10,000</text>
+    <text x="549.3" y="52" text-anchor="middle">15,000</text>
+    <text x="659" y="52" text-anchor="middle">20,000 matches</text>
+    <text x="20" y="87">All source matches</text>
+    <text x="20" y="132">Complete draft</text>
+    <text x="20" y="177">10-minute data</text>
+    <text x="20" y="222">15-minute data</text>
+  </g>
+  <g stroke="#d7dce5" stroke-width="1">
+    <line x1="220" y1="58" x2="220" y2="232"/>
+    <line x1="329.8" y1="58" x2="329.8" y2="232"/>
+    <line x1="439.5" y1="58" x2="439.5" y2="232"/>
+    <line x1="549.3" y1="58" x2="549.3" y2="232"/>
+    <line x1="659" y1="58" x2="659" y2="232"/>
+  </g>
+  <g fill="#e9edf4">
+    <rect x="220" y="70" width="450" height="24" rx="4"/>
+    <rect x="220" y="115" width="450" height="24" rx="4"/>
+    <rect x="220" y="160" width="450" height="24" rx="4"/>
+    <rect x="220" y="205" width="450" height="24" rx="4"/>
+  </g>
+  <g>
+    <rect x="220" y="70" width="439.2" height="24" rx="4" fill="#596b9b"/>
+    <rect x="220" y="115" width="429.6" height="24" rx="4" fill="#6b8e76"/>
+    <rect x="220" y="160" width="407.8" height="24" rx="4" fill="#4c78a8"/>
+    <rect x="220" y="205" width="407.8" height="24" rx="4" fill="#f2a541"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#172033">
+    <text x="680" y="87">20,010</text>
+    <text x="680" y="132">19,553</text>
+    <text x="680" y="177">18,566</text>
+    <text x="680" y="222">18,567</text>
+  </g>
+</svg>
