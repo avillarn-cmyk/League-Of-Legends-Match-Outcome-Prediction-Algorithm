@@ -87,7 +87,7 @@ This project combines 2025–2026 champion drafts with early-game team statistic
 
 ## Acknowledgment
 
-I, Angel Antonio Villar Nolasco, aknowledge that AI assistance (GitHub Copilot in VS Code) was used to support software development, organize analysis, and help draft and revise this report. Additionally, ChatGPT was used to reformat the report draft.
+I, Angel Antonio Villar Nolasco, acknowledge that AI assistance (GitHub Copilot in VS Code) was used to support software development, organize analysis, and help draft and revise this report. Additionally, ChatGPT was used to reformat the report draft.
 
 ## Source Code
 
